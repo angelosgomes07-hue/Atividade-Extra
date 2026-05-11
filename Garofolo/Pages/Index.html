@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciamento de Projeto</title>
+    <link rel="stylesheet" href="/Style/Stilo.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo-dot"></div>
+            <div class="header-bar"></div>
+        </header>
+        
+        <h1>Gerenciamento</h1>
+        
+        <div class="main-content">
+            <!-- Left Panel -->
+            <div class="left-panel">
+                <div class="input-group">
+                    <label>Nome da Tarefa</label>
+                    <input type="text" id="task-name" class="task-name" placeholder="Digite o nome da tarefa">
+                </div>
+                
+                <div class="row">
+                    <div class="col">
+                        <label>Horas Estimadas</label>
+                        <div class="number-inputs">
+                            <input type="number" id="hours" value="0" oninput="calculateSubtotal()">
+                            <input type="number" id="minutes" value="10" oninput="calculateSubtotal()">
+                        </div>
+                    </div>
+                    <div class="col">
+                        <label>Custo por Hora (R$)</label>
+                        <input type="number" id="hourly-rate" value="1200" class="task-name" oninput="calculateSubtotal()">
+                    </div>
+                </div>
+                
+                <button class="btn-add" onclick="addTask()">
+                    <strong>+</strong> Adicionar tarefa
+                </button>
+                
+                <table id="tasks-table">
+                    <thead>
+                        <tr>
+                            <th>Nome da Tarefa</th>
+                            <th>Horas</th>
+                            <th>Custo/Hora</th>
+                            <th>Subtotal</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tasks-body"></tbody>
+                </table>
+            </div>
+            
+            <!-- Right Panel -->
+            <div class="right-panel">
+                <div class="summary-title">
+                    Resumo do projeto <span class="red-dot">●</span>
+                </div>
+                
+                <div id="summary">
+                    <div class="summary-item"><span>Total de Horas</span><span id="total-hours">0h 0m</span></div>
+                    <div class="summary-item"><span>Total de Tarefas</span><span id="total-tasks">0</span></div>
+                </div>
+                
+                <!-- Urgência -->
+                <div class="urgency-box">
+                    <label>Nível de Urgência</label>
+                    <div class="urgency-options">
+                        <div onclick="setUrgency(0)" class="urgency-btn active" id="urg-none">Sem Urgência</div>
+                        <div onclick="setUrgency(20)" class="urgency-btn" id="urg-medium">Com urgência (+20%)</div>
+                        <div onclick="setUrgency(50)" class="urgency-btn" id="urg-high">Muita urgência (+50%)</div>
+                    </div>
+                </div>
+                
+                <!-- Desconto -->
+                <div class="discount-row">
+                    <label>Desconto</label>
+                    <input type="number" id="discount" value="0" min="0" max="100" oninput="calculateTotal()">
+                    <span class="percent">%</span>
+                </div>
+                
+                <div class="final-cost" id="final-cost">R$ 0,00</div>
+                
+                <button class="btn-orange" onclick="generateBudget()">Gerar Orçamento</button>
+                <button class="btn-gray" onclick="viewPDF()">Visualizar PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/Scripts/Scripts.js"></script>
+</body>
+</html>
